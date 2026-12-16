@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cascade layers with @layer | CSS Tricks Collection</title>
+  <meta name="description" content="Decide the order of reset, base, component and utility styles up front, so a later layer always wins regardless of selector specificity.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/cascade-layers.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    @layer base, components, utilities;
+
+    @layer base {
+      .cl button {
+        padding: 8px 14px;
+        border-radius: 8px;
+      }
+    }
+
+    @layer components {
+      /* High specificity: two classes and an element */
+      .cl button.btn.btn-primary {
+        border: 0;
+        background: #0d9488;
+        color: #fff;
+      }
+    }
+
+    @layer utilities {
+      /* One class, but a later layer, so it still wins */
+      .bg-danger {
+        background: #dc2626;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="cl">
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-primary bg-danger">Primary + .bg-danger</button>
+  </div>
+  <p class="demo-note">Unlayered styles beat every layer, which makes layers a safe way to bring in third-party CSS below your own.</p>
+  <!-- demo:end -->
+</body>
+</html>

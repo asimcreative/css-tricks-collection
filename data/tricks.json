@@ -9,6 +9,11 @@
       "id": "type",
       "name": "Typography and sizing",
       "blurb": "Fluid type, readable line lengths and text that never breaks the layout."
+    },
+    {
+      "id": "selectors",
+      "name": "Selectors and cascade",
+      "blurb": "The parent selector, nesting, layers and form states without JavaScript."
     }
   ],
   "tricks": [
@@ -163,6 +168,76 @@
       "tags": ["dvh", "svh", "lvh", "viewport units", "mobile"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/length",
       "height": 240
+    },
+    {
+      "id": "has-selector",
+      "title": "The :has() parent selector",
+      "category": "selectors",
+      "summary": "Style an element based on what it contains: cards with an image, labels with a checked box, forms with an invalid field.",
+      "support": "widely",
+      "tags": [":has", "parent selector", "forms", "cards"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/:has",
+      "height": 300
+    },
+    {
+      "id": "is-where",
+      "title": ":is() and :where() for shorter selectors",
+      "category": "selectors",
+      "summary": "Group selectors without repeating yourself. :where() adds zero specificity, ideal for defaults that are easy to override.",
+      "support": "widely",
+      "tags": [":is", ":where", "specificity", "reset"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/:where",
+      "height": 240
+    },
+    {
+      "id": "focus-visible",
+      "title": "Keyboard-only focus rings",
+      "category": "selectors",
+      "summary": ":focus-visible shows a clear focus ring for keyboard users without showing it on every mouse click. Never remove focus outlines entirely.",
+      "support": "widely",
+      "tags": [":focus-visible", "accessibility", "keyboard", "outline"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible",
+      "height": 200
+    },
+    {
+      "id": "user-invalid",
+      "title": "Friendly form validation with :user-invalid",
+      "category": "selectors",
+      "summary": "Show errors only after the user has interacted with a field, not on page load, using the browser's built-in validation.",
+      "support": "widely",
+      "tags": [":user-invalid", ":user-valid", "forms", "validation", "cnic"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/:user-invalid",
+      "height": 300
+    },
+    {
+      "id": "nesting",
+      "title": "Native CSS nesting",
+      "category": "selectors",
+      "summary": "Nest rules, pseudo-classes and media queries inside a component block, like Sass, with no build step.",
+      "support": "widely",
+      "tags": ["nesting", "&", "sass", "components"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting",
+      "height": 230
+    },
+    {
+      "id": "cascade-layers",
+      "title": "Cascade layers with @layer",
+      "category": "selectors",
+      "summary": "Decide the order of reset, base, component and utility styles up front, so a later layer always wins regardless of selector specificity.",
+      "support": "widely",
+      "tags": ["@layer", "cascade", "specificity", "utilities"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "height": 220
+    },
+    {
+      "id": "nth-child-of",
+      "title": "Zebra stripes that survive filtering",
+      "category": "selectors",
+      "summary": ":nth-child(even of :not(.sold)) counts only the rows that match a selector, so stripes stay correct when rows are hidden.",
+      "support": "widely",
+      "tags": [":nth-child", "of selector", "tables", "zebra"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child",
+      "height": 290
     }
   ]
 }

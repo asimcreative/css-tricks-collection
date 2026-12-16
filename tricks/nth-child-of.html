@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zebra stripes that survive filtering | CSS Tricks Collection</title>
+  <meta name="description" content=":nth-child(even of :not(.sold)) counts only the rows that match a selector, so stripes stay correct when rows are hidden.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/nth-child-of.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .zb ul {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .zb li {
+      padding: 6px 10px;
+    }
+
+    .zb li:nth-child(even) {
+      background: color-mix(in srgb, #6366f1 14%, Canvas);
+    }
+
+    /* When sold out items are hidden, count only the visible ones */
+    .zb:has(#zb-hide:checked) li {
+      background: none;
+    }
+
+    .zb:has(#zb-hide:checked) li.sold {
+      display: none;
+    }
+
+    .zb:has(#zb-hide:checked) li:nth-child(even of :not(.sold)) {
+      background: color-mix(in srgb, #6366f1 14%, Canvas);
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="zb">
+    <label><input type="checkbox" id="zb-hide"> Hide sold out</label>
+    <ul>
+      <li>Basmati rice 5 kg</li>
+      <li class="sold">Desi ghee 1 kg (sold out)</li>
+      <li>Red chilli powder</li>
+      <li>Green tea 200 g</li>
+      <li class="sold">Saffron 1 g (sold out)</li>
+      <li>Rooh Afza</li>
+    </ul>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

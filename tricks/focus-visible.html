@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard-only focus rings | CSS Tricks Collection</title>
+  <meta name="description" content=":focus-visible shows a clear focus ring for keyboard users without showing it on every mouse click. Never remove focus outlines entirely.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/focus-visible.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .fv-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fv-row button {
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #0d9488;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .fv-row button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="fv-row">
+    <button type="button">Add to cart</button>
+    <button type="button">Buy now</button>
+    <button type="button">Save</button>
+  </div>
+  <p class="demo-note">Click a button: no ring. Press Tab: an amber ring shows where you are.</p>
+  <!-- demo:end -->
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native CSS nesting | CSS Tricks Collection</title>
+  <meta name="description" content="Nest rules, pseudo-classes and media queries inside a component block, like Sass, with no build step.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/nesting.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .nest-card {
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: color-mix(in srgb, CanvasText 6%, Canvas);
+
+      h3 {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      &:hover {
+        border-color: #6366f1;
+      }
+
+      .nest-tag {
+        color: #6366f1;
+        font-weight: 600;
+      }
+
+      @media (min-width: 480px) {
+        display: flex;
+        gap: 16px;
+        align-items: baseline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <article class="nest-card">
+    <h3>Nested rules</h3>
+    <p>Hover me. The heading, paragraph, hover and media query all live inside <span class="nest-tag">.nest-card</span>.</p>
+  </article>
+  <!-- demo:end -->
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>:is() and :where() for shorter selectors | CSS Tricks Collection</title>
+  <meta name="description" content="Group selectors without repeating yourself. :where() adds zero specificity, ideal for defaults that are easy to override.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/is-where.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    /* Instead of .prose h2, .prose h3, .prose h4 { ... } */
+    :where(.prose) :is(h2, h3, h4) {
+      margin: 0.8em 0 0.3em;
+      line-height: 1.2;
+    }
+
+    /* Zero specificity default: a list with role="list" loses its bullets */
+    :where(ul, ol)[role="list"] {
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Any later rule wins over the :where() default, even with one class */
+    .prose .accent {
+      color: #0d9488;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="prose">
+    <h2>Shipping</h2>
+    <ul role="list">
+      <li>Free delivery in Karachi above Rs 3,000</li>
+      <li>Two to four days to other cities</li>
+    </ul>
+    <h3 class="accent">Returns</h3>
+    <p>Seven day returns on unused items.</p>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

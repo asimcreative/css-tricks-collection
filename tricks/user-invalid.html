@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friendly form validation with :user-invalid | CSS Tricks Collection</title>
+  <meta name="description" content="Show errors only after the user has interacted with a field, not on page load, using the browser's built-in validation.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/user-invalid.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .uv label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .uv input {
+      width: 100%;
+      max-width: 320px;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 2px solid color-mix(in srgb, CanvasText 25%, Canvas);
+      border-radius: 8px;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .uv input:user-invalid {
+      border-color: #dc2626;
+    }
+
+    .uv input:user-valid {
+      border-color: #16a34a;
+    }
+
+    .uv .error {
+      display: none;
+      margin: 4px 0 0;
+      color: #dc2626;
+      font-size: 0.85rem;
+    }
+
+    .uv input:user-invalid + .error {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <form class="uv" novalidate>
+    <label for="uv-email">Email</label>
+    <input id="uv-email" type="email" required placeholder="you@example.com">
+    <p class="error">Enter an email address like you@example.com.</p>
+
+    <label for="uv-cnic">CNIC</label>
+    <input id="uv-cnic" required pattern="\d{5}-\d{7}-\d" placeholder="42101-1234567-1">
+    <p class="error">Use the format 12345-1234567-1.</p>
+  </form>
+  <!-- demo:end -->
+</body>
+</html>

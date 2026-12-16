@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The :has() parent selector | CSS Tricks Collection</title>
+  <meta name="description" content="Style an element based on what it contains: cards with an image, labels with a checked box, forms with an invalid field.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/has-selector.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .has-card {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: color-mix(in srgb, CanvasText 6%, Canvas);
+    }
+
+    /* Only cards that contain a thumbnail get two columns */
+    .has-card:has(.thumb) {
+      grid-template-columns: 64px 1fr;
+      align-items: center;
+    }
+
+    .thumb {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #db2777);
+    }
+
+    .option {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Highlight the label whose checkbox is ticked */
+    .option:has(input:checked) {
+      border-color: #0d9488;
+      background: color-mix(in srgb, #0d9488 12%, Canvas);
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <article class="has-card">
+    <div class="thumb" role="img" aria-label="Thumbnail"></div>
+    <p>This card has a thumbnail, so it switches to two columns.</p>
+  </article>
+  <article class="has-card">
+    <p>This card has no thumbnail and stays a single column.</p>
+  </article>
+  <label class="option"><input type="checkbox" checked> Cash on delivery</label>
+  <label class="option"><input type="checkbox"> Gift wrap</label>
+  <!-- demo:end -->
+</body>
+</html>
