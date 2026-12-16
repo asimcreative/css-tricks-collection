@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.1 - 2026-12-16
+
+### Security
+
+- `npm start` (scripts/serve.js) listened on all network interfaces, so anyone on the same network could read the repository, including `.git`. It now binds to `127.0.0.1` by default (`HOST=0.0.0.0` opts in to network access) and never serves paths with a dot segment such as `.git` or `.env`. New tests cover both.
+
 ## 1.0.0 - 2026-12-16
 
 First release.
