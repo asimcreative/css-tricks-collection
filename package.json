@@ -1,6 +1,6 @@
 {
   "name": "css-tricks-collection",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "40 modern CSS techniques with live demos and copy-ready code: container queries, :has(), clamp(), subgrid, scroll-snap, view transitions, light-dark(), popover, anchor positioning and more. No frameworks, no build step.",
   "type": "module",
   "private": true,

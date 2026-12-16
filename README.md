@@ -68,9 +68,11 @@ You need Node.js 22 or newer. There are no dependencies to install.
 ```bash
 git clone https://github.com/asimcreative/css-tricks-collection.git
 cd css-tricks-collection
-npm start            # http://localhost:8080
+npm start            # http://127.0.0.1:8080
 PORT=9000 npm start  # another port
 ```
+
+The preview server listens on `127.0.0.1` only, so other devices on your network cannot reach it, and it never serves dotfiles such as `.git`. To preview on a phone on the same network, run `HOST=0.0.0.0 npm start` and stop it when you are done.
 
 Use the local server rather than opening `index.html` from disk: browsers block `fetch()` and ES modules on `file://` URLs. The demo pages in `tricks/` do open fine on their own.
 
