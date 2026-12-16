@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aligned numbers with tabular-nums | CSS Tricks Collection</title>
+  <meta name="description" content="font-variant-numeric: tabular-nums gives every digit the same width, so prices and totals line up in tables and counters stop jiggling.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/tabular-nums.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .tn-table {
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .tn-table th,
+    .tn-table td {
+      padding: 4px 12px;
+      border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, Canvas);
+      text-align: end;
+    }
+
+    .tn-table th:first-child,
+    .tn-table td:first-child {
+      text-align: start;
+    }
+
+    .tn-table .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <table class="tn-table">
+    <thead>
+      <tr><th>Item</th><th>Default</th><th>tabular-nums</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Biryani</td><td>Rs 1,111.10</td><td class="tabular">Rs 1,111.10</td></tr>
+      <tr><td>Nihari</td><td>Rs 888.80</td><td class="tabular">Rs 888.80</td></tr>
+      <tr><td>Karahi</td><td>Rs 2,047.50</td><td class="tabular">Rs 2,047.50</td></tr>
+    </tbody>
+  </table>
+  <!-- demo:end -->
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Readable content width with min() | CSS Tricks Collection</title>
+  <meta name="description" content="width: min(100% - 2rem, 65ch) gives a centred column with comfortable line length and side gutters on phones, in one line.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/content-width-min.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .measure {
+      width: min(100% - 2rem, 65ch);
+      margin-inline: auto;
+      padding: 12px 0;
+      border-inline: 1px dashed color-mix(in srgb, CanvasText 30%, Canvas);
+    }
+
+    .measure p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="measure">
+    <p>Lines of 50 to 75 characters are easiest to read. On a wide screen this column stops at 65 characters; on a phone it keeps a 1rem gutter on each side. No media query and no max-width plus padding combination needed.</p>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

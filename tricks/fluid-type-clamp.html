@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluid typography with clamp() | CSS Tricks Collection</title>
+  <meta name="description" content="Font sizes that grow smoothly with the viewport between a minimum and a maximum, with no breakpoints.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/fluid-type-clamp.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .fluid h2 {
+      margin: 0 0 8px;
+      /* min, preferred, max. The rem part keeps browser zoom working. */
+      font-size: clamp(1.4rem, 1rem + 2.5vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    .fluid p {
+      margin: 0;
+      font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="fluid">
+    <h2>Fresh mangoes from Multan, delivered</h2>
+    <p>Resize the window and watch the heading scale between 1.4rem and 2.6rem. Never use vw alone for font sizes: it ignores the user's zoom setting.</p>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

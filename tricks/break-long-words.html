@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop long URLs breaking the layout | CSS Tricks Collection</title>
+  <meta name="description" content="overflow-wrap: anywhere lets long links, emails and tokens wrap inside narrow cards instead of overflowing.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/break-long-words.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .bw-box {
+      width: 200px;
+      max-width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .wrap-anywhere {
+      overflow-wrap: anywhere;
+    }
+
+    /* For running text in a known language, hyphens look nicer */
+    .hyphenate {
+      hyphens: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="bw-box">Default: https://example.com/products/category/very-long-product-slug-that-never-ends</div>
+  <div class="bw-box wrap-anywhere">overflow-wrap: anywhere: https://example.com/products/category/very-long-product-slug-that-never-ends</div>
+  <p class="demo-note">anywhere also lets min-content shrink, so the text wraps inside flex and grid items too, which break-word does not.</p>
+  <!-- demo:end -->
+</body>
+</html>

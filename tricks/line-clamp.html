@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truncate text with an ellipsis | CSS Tricks Collection</title>
+  <meta name="description" content="Cut text to one line or to a number of lines with an ellipsis, for product titles and card excerpts.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/line-clamp.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .one-line {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .clamp-3 {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+
+    .lc-card {
+      max-width: 320px;
+      padding: 12px;
+      border-radius: 10px;
+      background: color-mix(in srgb, CanvasText 6%, Canvas);
+    }
+
+    .lc-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .lc-card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <article class="lc-card">
+    <h3 class="one-line">Hand embroidered Kashmiri shawl in pure wool, 7.5 x 3.5 feet</h3>
+    <p class="clamp-3">Woven and embroidered by artisans in the Neelum valley over six weeks. Each shawl is unique, so the pattern may vary slightly from the photos. Dry clean only, store folded in a cotton bag, and keep away from direct sunlight to protect the natural dyes.</p>
+  </article>
+  <!-- demo:end -->
+</body>
+</html>

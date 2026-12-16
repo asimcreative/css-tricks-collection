@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full-height sections with dvh | CSS Tricks Collection</title>
+  <meta name="description" content="100dvh follows the visible viewport on phones, so a full-height hero is not hidden behind the browser toolbar like 100vh.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/dynamic-viewport-units.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .hero-dvh {
+      /* Fallback first for old browsers, then the dynamic unit */
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #0d9488, #6366f1);
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero-dvh h2 {
+      margin: 0;
+    }
+
+    .hero-dvh p {
+      margin: 0;
+      max-width: 40ch;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <section class="hero-dvh">
+    <h2>Full height, minus the toolbar</h2>
+    <p>svh is the small viewport (toolbar shown), lvh the large one (toolbar hidden) and dvh switches between them as the toolbar moves.</p>
+  </section>
+  <!-- demo:end -->
+</body>
+</html>

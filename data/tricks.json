@@ -4,6 +4,11 @@
       "id": "layout",
       "name": "Layout",
       "blurb": "Responsive layouts with grid, container queries and logical properties."
+    },
+    {
+      "id": "type",
+      "name": "Typography and sizing",
+      "blurb": "Fluid type, readable line lengths and text that never breaks the layout."
     }
   ],
   "tricks": [
@@ -86,6 +91,78 @@
       "tags": ["grid", "holy grail", "page layout", "media query"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas",
       "height": 280
+    },
+    {
+      "id": "fluid-type-clamp",
+      "title": "Fluid typography with clamp()",
+      "category": "type",
+      "summary": "Font sizes that grow smoothly with the viewport between a minimum and a maximum, with no breakpoints.",
+      "support": "widely",
+      "tags": ["clamp", "font-size", "responsive type", "vw"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/clamp",
+      "height": 220
+    },
+    {
+      "id": "content-width-min",
+      "title": "Readable content width with min()",
+      "category": "type",
+      "summary": "width: min(100% - 2rem, 65ch) gives a centred column with comfortable line length and side gutters on phones, in one line.",
+      "support": "widely",
+      "tags": ["min", "ch", "container", "line length"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/min",
+      "height": 220
+    },
+    {
+      "id": "text-wrap-balance",
+      "title": "Balanced headings with text-wrap",
+      "category": "type",
+      "summary": "text-wrap: balance evens out the lines of short headings; text-wrap: pretty avoids a lonely last word in paragraphs.",
+      "support": "newly",
+      "supportNote": "balance is Baseline 2024; pretty is not yet in every browser and simply falls back to normal wrapping.",
+      "tags": ["text-wrap", "balance", "pretty", "orphans", "headings"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap",
+      "height": 260
+    },
+    {
+      "id": "line-clamp",
+      "title": "Truncate text with an ellipsis",
+      "category": "type",
+      "summary": "Cut text to one line or to a number of lines with an ellipsis, for product titles and card excerpts.",
+      "support": "widely",
+      "supportNote": "Multi-line clamping uses the -webkit- prefixed properties, which every browser supports. The unprefixed line-clamp is still rolling out.",
+      "tags": ["ellipsis", "line-clamp", "text-overflow", "excerpt"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/line-clamp",
+      "height": 230
+    },
+    {
+      "id": "break-long-words",
+      "title": "Stop long URLs breaking the layout",
+      "category": "type",
+      "summary": "overflow-wrap: anywhere lets long links, emails and tokens wrap inside narrow cards instead of overflowing.",
+      "support": "widely",
+      "tags": ["overflow-wrap", "word-break", "hyphens", "overflow"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-wrap",
+      "height": 250
+    },
+    {
+      "id": "tabular-nums",
+      "title": "Aligned numbers with tabular-nums",
+      "category": "type",
+      "summary": "font-variant-numeric: tabular-nums gives every digit the same width, so prices and totals line up in tables and counters stop jiggling.",
+      "support": "widely",
+      "tags": ["font-variant-numeric", "tables", "prices", "numbers"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric",
+      "height": 250
+    },
+    {
+      "id": "dynamic-viewport-units",
+      "title": "Full-height sections with dvh",
+      "category": "type",
+      "summary": "100dvh follows the visible viewport on phones, so a full-height hero is not hidden behind the browser toolbar like 100vh.",
+      "support": "widely",
+      "tags": ["dvh", "svh", "lvh", "viewport units", "mobile"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/length",
+      "height": 240
     }
   ]
 }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balanced headings with text-wrap | CSS Tricks Collection</title>
+  <meta name="description" content="text-wrap: balance evens out the lines of short headings; text-wrap: pretty avoids a lonely last word in paragraphs.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/text-wrap-balance.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .tw-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 16px;
+    }
+
+    .tw-demo h3 {
+      max-width: 18ch;
+      margin: 4px 0 0;
+      font-size: 1.3rem;
+      line-height: 1.2;
+    }
+
+    .balance {
+      text-wrap: balance;
+    }
+
+    .pretty {
+      text-wrap: pretty;
+    }
+
+    .tw-label {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="tw-demo">
+    <div>
+      <span class="tw-label">Default</span>
+      <h3>Eid sale ends tonight at midnight</h3>
+    </div>
+    <div>
+      <span class="tw-label">text-wrap: balance</span>
+      <h3 class="balance">Eid sale ends tonight at midnight</h3>
+    </div>
+  </div>
+  <p class="pretty demo-note">Body text gets text-wrap: pretty, which avoids leaving a single short word on the last line of a paragraph.</p>
+  <!-- demo:end -->
+</body>
+</html>
