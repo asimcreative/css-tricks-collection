@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aspect-ratio boxes | CSS Tricks Collection</title>
+  <meta name="description" content="Keep video embeds, thumbnails and avatars at a fixed shape without the old padding-top hack.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/aspect-ratio.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .ar-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .ar-box {
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: color-mix(in srgb, #14b8a6 25%, Canvas);
+      font: 600 0.85rem/1 ui-monospace, monospace;
+    }
+
+    .ar-video {
+      aspect-ratio: 16 / 9;
+    }
+
+    .ar-square {
+      aspect-ratio: 1;
+    }
+
+    .ar-portrait {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* For real images add: width: 100%; object-fit: cover; */
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="ar-row">
+    <div class="ar-box ar-video">16 / 9</div>
+    <div class="ar-box ar-square">1</div>
+    <div class="ar-box ar-portrait">4 / 5</div>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

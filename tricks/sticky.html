@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticky section headers | CSS Tricks Collection</title>
+  <meta name="description" content="position: sticky keeps a header in view while its section scrolls, inside any scroll container.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/sticky.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .st-scroll {
+      height: 210px;
+      overflow-y: auto;
+      border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+      border-radius: 10px;
+    }
+
+    .st-scroll h4 {
+      position: sticky;
+      top: 0;
+      margin: 0;
+      padding: 6px 12px;
+      background: color-mix(in srgb, #6366f1 22%, Canvas);
+    }
+
+    .st-scroll ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .st-scroll li {
+      padding: 6px 12px;
+      border-bottom: 1px solid color-mix(in srgb, CanvasText 8%, Canvas);
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="st-scroll" tabindex="0" aria-label="Cities by province">
+    <section>
+      <h4>Sindh</h4>
+      <ul><li>Karachi</li><li>Hyderabad</li><li>Sukkur</li><li>Larkana</li></ul>
+    </section>
+    <section>
+      <h4>Punjab</h4>
+      <ul><li>Lahore</li><li>Faisalabad</li><li>Rawalpindi</li><li>Multan</li><li>Sialkot</li></ul>
+    </section>
+    <section>
+      <h4>Khyber Pakhtunkhwa</h4>
+      <ul><li>Peshawar</li><li>Abbottabad</li><li>Mardan</li><li>Swat</li></ul>
+    </section>
+    <section>
+      <h4>Balochistan</h4>
+      <ul><li>Quetta</li><li>Gwadar</li><li>Turbat</li></ul>
+    </section>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

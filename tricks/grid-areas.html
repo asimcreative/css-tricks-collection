@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page layout with grid-template-areas | CSS Tricks Collection</title>
+  <meta name="description" content="Name the regions of a layout and rearrange them per breakpoint by redrawing a small ASCII map.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/grid-areas.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .ga-page {
+      display: grid;
+      grid-template-areas:
+        "header"
+        "main"
+        "aside"
+        "footer";
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .ga-page {
+        grid-template-columns: 1fr 160px;
+        grid-template-areas:
+          "header header"
+          "main   aside"
+          "footer footer";
+      }
+    }
+
+    .ga-page > * {
+      padding: 12px;
+      border-radius: 8px;
+      background: color-mix(in srgb, CanvasText 7%, Canvas);
+    }
+
+    .ga-page header { grid-area: header; }
+    .ga-page main { grid-area: main; min-height: 90px; }
+    .ga-page aside { grid-area: aside; }
+    .ga-page footer { grid-area: footer; }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="ga-page">
+    <header>Header</header>
+    <main>Main content</main>
+    <aside>Sidebar</aside>
+    <footer>Footer</footer>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

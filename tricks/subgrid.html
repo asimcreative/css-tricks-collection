@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subgrid for aligned cards | CSS Tricks Collection</title>
+  <meta name="description" content="Line up the titles, descriptions and prices of neighbouring cards even when their text lengths differ.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/subgrid.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .sg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .sg-card {
+      display: grid;
+      /* Take three rows of the parent grid and reuse its row tracks */
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: color-mix(in srgb, CanvasText 6%, Canvas);
+    }
+
+    .sg-card h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .sg-card p {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+
+    .sg-card .price {
+      align-self: end;
+      font-weight: 700;
+      color: #0d9488;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="sg-grid">
+    <article class="sg-card">
+      <h3>Chai mug</h3>
+      <p>Hand painted truck art.</p>
+      <p class="price">Rs 1,200</p>
+    </article>
+    <article class="sg-card">
+      <h3>Ajrak cushion cover with a much longer product name</h3>
+      <p>Block printed cotton from Sindh, washable.</p>
+      <p class="price">Rs 2,450</p>
+    </article>
+    <article class="sg-card">
+      <h3>Peshawari chappal</h3>
+      <p>Leather, handmade, sizes 7 to 11. Ships in three days.</p>
+      <p class="price">Rs 6,900</p>
+    </article>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

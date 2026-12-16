@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive grid without media queries | CSS Tricks Collection</title>
+  <meta name="description" content="repeat(auto-fit, minmax(min(100%, 140px), 1fr)) fits as many columns as there is room for, and never overflows on small screens.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/grid-auto-fit.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .af-grid {
+      display: grid;
+      /* min(100%, 140px) stops overflow when the container is narrower than 140px */
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+      gap: 10px;
+    }
+
+    .af-grid > div {
+      padding: 18px 10px;
+      border-radius: 8px;
+      background: color-mix(in srgb, #6366f1 18%, Canvas);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="af-grid">
+    <div>Karachi</div>
+    <div>Lahore</div>
+    <div>Islamabad</div>
+    <div>Peshawar</div>
+    <div>Quetta</div>
+    <div>Multan</div>
+  </div>
+  <p class="demo-note">Resize the window: columns appear and disappear on their own. Use auto-fill instead of auto-fit to keep empty column slots.</p>
+  <!-- demo:end -->
+</body>
+</html>

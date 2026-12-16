@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Container queries | CSS Tricks Collection</title>
+  <meta name="description" content="Style a component by the width of its container instead of the viewport, so the same card works in a sidebar and in the main column.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/container-queries.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .cq-wrap {
+      container: card / inline-size;
+      resize: horizontal;
+      overflow: hidden;
+      min-width: 220px;
+      max-width: 100%;
+      padding: 8px;
+      border: 2px dashed color-mix(in srgb, CanvasText 25%, Canvas);
+      border-radius: 12px;
+    }
+
+    .cq-card {
+      display: grid;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: color-mix(in srgb, CanvasText 6%, Canvas);
+    }
+
+    .cq-media {
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #14b8a6, #6366f1);
+    }
+
+    .cq-card h3 {
+      margin: 0 0 4px;
+      /* cqi: 1% of the container's inline size */
+      font-size: clamp(1rem, 4cqi, 1.35rem);
+    }
+
+    .cq-card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    @container card (min-width: 420px) {
+      .cq-card {
+        grid-template-columns: 140px 1fr;
+        align-items: center;
+      }
+
+      .cq-media {
+        aspect-ratio: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="cq-wrap">
+    <article class="cq-card">
+      <div class="cq-media" role="img" aria-label="Product photo"></div>
+      <div>
+        <h3>Embroidered lawn suit</h3>
+        <p>Drag the bottom right corner of the dashed box. Above 420px of container width the card turns into a row, whatever the window size.</p>
+      </div>
+    </article>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

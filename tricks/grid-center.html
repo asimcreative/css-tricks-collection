@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centre anything with grid | CSS Tricks Collection</title>
+  <meta name="description" content="Two lines of CSS centre an element both ways, whatever its size.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/grid-center.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .center-box {
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      border: 2px dashed color-mix(in srgb, CanvasText 25%, Canvas);
+      border-radius: 12px;
+    }
+
+    .center-box > * {
+      margin: 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #0d9488;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="center-box">
+    <p>Centred in both directions</p>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

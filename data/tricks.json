@@ -1,0 +1,91 @@
+{
+  "categories": [
+    {
+      "id": "layout",
+      "name": "Layout",
+      "blurb": "Responsive layouts with grid, container queries and logical properties."
+    }
+  ],
+  "tricks": [
+    {
+      "id": "container-queries",
+      "title": "Container queries",
+      "category": "layout",
+      "summary": "Style a component by the width of its container instead of the viewport, so the same card works in a sidebar and in the main column.",
+      "support": "widely",
+      "tags": ["@container", "container-type", "cqi", "responsive components"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+      "height": 300
+    },
+    {
+      "id": "subgrid",
+      "title": "Subgrid for aligned cards",
+      "category": "layout",
+      "summary": "Line up the titles, descriptions and prices of neighbouring cards even when their text lengths differ.",
+      "support": "widely",
+      "tags": ["grid", "grid-template-rows", "cards", "alignment"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid",
+      "height": 300
+    },
+    {
+      "id": "grid-auto-fit",
+      "title": "Responsive grid without media queries",
+      "category": "layout",
+      "summary": "repeat(auto-fit, minmax(min(100%, 140px), 1fr)) fits as many columns as there is room for, and never overflows on small screens.",
+      "support": "widely",
+      "tags": ["grid", "auto-fit", "auto-fill", "minmax"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/repeat",
+      "height": 230
+    },
+    {
+      "id": "grid-center",
+      "title": "Centre anything with grid",
+      "category": "layout",
+      "summary": "Two lines of CSS centre an element both ways, whatever its size.",
+      "support": "widely",
+      "tags": ["center", "place-items", "vertical align"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/place-items",
+      "height": 220
+    },
+    {
+      "id": "aspect-ratio",
+      "title": "aspect-ratio boxes",
+      "category": "layout",
+      "summary": "Keep video embeds, thumbnails and avatars at a fixed shape without the old padding-top hack.",
+      "support": "widely",
+      "tags": ["16:9", "video", "object-fit", "thumbnails"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio",
+      "height": 220
+    },
+    {
+      "id": "logical-properties",
+      "title": "Logical properties for RTL",
+      "category": "layout",
+      "summary": "margin-inline, padding-block and border-inline-start flip automatically for right-to-left languages such as Urdu and Arabic.",
+      "support": "widely",
+      "tags": ["rtl", "urdu", "arabic", "i18n", "margin-inline"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values",
+      "height": 230
+    },
+    {
+      "id": "sticky",
+      "title": "Sticky section headers",
+      "category": "layout",
+      "summary": "position: sticky keeps a header in view while its section scrolls, inside any scroll container.",
+      "support": "widely",
+      "tags": ["position sticky", "scroll", "table header", "list"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+      "height": 250
+    },
+    {
+      "id": "grid-areas",
+      "title": "Page layout with grid-template-areas",
+      "category": "layout",
+      "summary": "Name the regions of a layout and rearrange them per breakpoint by redrawing a small ASCII map.",
+      "support": "widely",
+      "tags": ["grid", "holy grail", "page layout", "media query"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas",
+      "height": 280
+    }
+  ]
+}

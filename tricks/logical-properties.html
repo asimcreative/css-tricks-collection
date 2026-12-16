@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logical properties for RTL | CSS Tricks Collection</title>
+  <meta name="description" content="margin-inline, padding-block and border-inline-start flip automatically for right-to-left languages such as Urdu and Arabic.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/logical-properties.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .lp-card {
+      margin-block-end: 12px;
+      padding-block: 10px;
+      padding-inline: 14px 10px;
+      border-inline-start: 4px solid #0d9488;
+      border-start-end-radius: 8px;
+      border-end-end-radius: 8px;
+      background: color-mix(in srgb, CanvasText 6%, Canvas);
+      text-align: start;
+    }
+
+    .lp-card .lp-badge {
+      float: inline-end;
+      margin-inline-start: 8px;
+      padding-inline: 8px;
+      border-radius: 999px;
+      background: #0d9488;
+      color: #fff;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="lp-card" dir="ltr">
+    <span class="lp-badge">New</span>
+    Your order has been confirmed and will be delivered in 2 days.
+  </div>
+  <div class="lp-card" dir="rtl" lang="ur">
+    <span class="lp-badge">نیا</span>
+    آپ کا آرڈر کنفرم ہو گیا ہے اور دو دن میں پہنچ جائے گا۔
+  </div>
+  <p class="demo-note">Same CSS, two directions. With margin-left and border-left the Urdu card would be wrong.</p>
+  <!-- demo:end -->
+</body>
+</html>
