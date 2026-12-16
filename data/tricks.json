@@ -182,7 +182,8 @@
       "support": "widely",
       "tags": ["dvh", "svh", "lvh", "viewport units", "mobile"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/length",
-      "height": 240
+      "height": 240,
+      "fixedHeight": true
     },
     {
       "id": "has-selector",
@@ -443,7 +444,7 @@
       "support": "widely",
       "tags": ["overscroll-behavior", "scroll chaining", "modal", "chat"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior",
-      "height": 260
+      "height": 220
     }
   ]
 }

@@ -549,7 +549,14 @@ a {
     margin-inline: -16px;
     padding: 0 16px 6px;
     overflow-x: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    /* Fade the right edge to hint that the strip scrolls */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
   }
 
   .controls select {

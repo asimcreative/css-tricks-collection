@@ -110,6 +110,33 @@ function flash(button, text) {
 
 // Rendering -----------------------------------------------------------
 
+// Grow a demo frame to fit its content once it loads, so demos do not get
+// an inner scrollbar. The height from the data is the minimum and the space
+// reserved before the frame loads. Demos sized from the viewport (dvh) opt
+// out with fixedHeight, since they would grow the frame forever.
+const MAX_FRAME = 640;
+
+function fitFrame(frame, min) {
+  frame.addEventListener('load', () => {
+    let doc;
+    try {
+      doc = frame.contentDocument;
+    } catch {
+      return;
+    }
+    if (!doc?.body) return;
+    const fit = () => {
+      // scrollHeight is never less than the frame itself, so this only
+      // grows when the content really overflows.
+      const needed = Math.ceil(Math.max(doc.body.getBoundingClientRect().height, doc.documentElement.scrollHeight));
+      const height = Math.min(MAX_FRAME, Math.max(min, needed));
+      frame.style.height = `${height}px`;
+    };
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(doc.body);
+  });
+}
+
 function categoryName(id) {
   return data.categories.find((c) => c.id === id)?.name ?? id;
 }
@@ -136,6 +163,7 @@ function buildCard(trick) {
   frame.src = trickUrl(trick.id);
   frame.title = `Live demo: ${trick.title}`;
   frame.style.height = `${trick.height}px`;
+  if (!trick.fixedHeight) fitFrame(frame, trick.height);
 
   node.querySelector('.open').href = trickUrl(trick.id);
   const mdn = node.querySelector('.mdn');
