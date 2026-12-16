@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View transitions | CSS Tricks Collection</title>
+  <meta name="description" content="Animate between two DOM states with document.startViewTransition(): elements with a view-transition-name glide to their new place.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/view-transitions.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .vt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .vt-item {
+      display: grid;
+      place-items: center;
+      height: 56px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Every moving element needs its own unique name */
+    .vt-item:nth-child(1) { view-transition-name: vt-1; background: #0d9488; }
+    .vt-item:nth-child(2) { view-transition-name: vt-2; background: #6366f1; }
+    .vt-item:nth-child(3) { view-transition-name: vt-3; background: #db2777; }
+    .vt-item:nth-child(4) { view-transition-name: vt-4; background: #f59e0b; }
+    .vt-item:nth-child(5) { view-transition-name: vt-5; background: #0284c7; }
+    .vt-item:nth-child(6) { view-transition-name: vt-6; background: #65a30d; }
+
+    ::view-transition-group(*) {
+      animation-duration: 0.4s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <button type="button" class="demo-btn" id="vt-shuffle">Shuffle</button>
+  <div class="vt-grid">
+    <div class="vt-item">1</div>
+    <div class="vt-item">2</div>
+    <div class="vt-item">3</div>
+    <div class="vt-item">4</div>
+    <div class="vt-item">5</div>
+    <div class="vt-item">6</div>
+  </div>
+  <script>
+    const grid = document.querySelector('.vt-grid');
+    document.getElementById('vt-shuffle').addEventListener('click', () => {
+      const shuffle = () => {
+        const items = [...grid.children].sort(() => Math.random() - 0.5);
+        grid.append(...items);
+      };
+      // Fall back to an instant update where view transitions are missing
+      if (!document.startViewTransition) return shuffle();
+      document.startViewTransition(shuffle);
+    });
+  </script>
+  <!-- demo:end -->
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animate custom properties with @property | CSS Tricks Collection</title>
+  <meta name="description" content="Register a typed custom property so the browser can interpolate it, here to spin a conic gradient border.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/property-animation.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    @property --angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    .pa-border {
+      max-width: 320px;
+      padding: 18px;
+      border: 3px solid transparent;
+      border-radius: 14px;
+      /* Fill the padding box, paint the gradient only under the border */
+      background:
+        linear-gradient(Canvas, Canvas) padding-box,
+        conic-gradient(from var(--angle), #0d9488, #6366f1, #db2777, #0d9488) border-box;
+      animation: pa-spin 4s linear infinite;
+    }
+
+    @keyframes pa-spin {
+      to {
+        --angle: 360deg;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pa-border {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="pa-border">
+    <strong>Limited offer</strong>
+    <p>A registered angle can be animated; an unregistered custom property would jump.</p>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

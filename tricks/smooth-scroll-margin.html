@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smooth anchor scrolling under a sticky header | CSS Tricks Collection</title>
+  <meta name="description" content="scroll-behavior: smooth plus scroll-margin-top so headings do not end up hidden behind a sticky header when you jump to them.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/smooth-scroll-margin.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .sm {
+      height: 230px;
+      overflow-y: auto;
+      border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+      border-radius: 10px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sm {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .sm nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      gap: 12px;
+      padding: 10px 12px;
+      background: color-mix(in srgb, #0d9488 20%, Canvas);
+    }
+
+    .sm section {
+      /* Leave room for the sticky nav */
+      scroll-margin-top: 48px;
+      min-height: 180px;
+      padding: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="sm">
+    <nav>
+      <a href="#sm-menu">Menu</a>
+      <a href="#sm-hours">Hours</a>
+      <a href="#sm-contact">Contact</a>
+    </nav>
+    <section id="sm-menu"><h3>Menu</h3><p>Biryani, nihari, haleem and karahi.</p></section>
+    <section id="sm-hours"><h3>Hours</h3><p>Open daily, 12 noon to 1 am.</p></section>
+    <section id="sm-contact"><h3>Contact</h3><p>Call 0300 0000000 or message us on WhatsApp.</p></section>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

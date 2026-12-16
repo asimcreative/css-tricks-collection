@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Respect prefers-reduced-motion | CSS Tricks Collection</title>
+  <meta name="description" content="Add motion only for users who have not asked their system to reduce it, and keep a global safety net.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/reduced-motion.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .rm-track {
+      padding: 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, CanvasText 8%, Canvas);
+    }
+
+    .rm-ball {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #6366f1;
+    }
+
+    /* Motion is opt-in: only users with no preference get the animation */
+    @media (prefers-reduced-motion: no-preference) {
+      .rm-ball {
+        animation: rm-slide 1.4s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes rm-slide {
+      to {
+        translate: min(240px, 60vw) 0;
+      }
+    }
+
+    /* Safety net for third-party CSS */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      ::before,
+      ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="rm-track"><div class="rm-ball"></div></div>
+  <p class="demo-note">Turn on "reduce motion" in your OS settings and the ball stays still.</p>
+  <!-- demo:end -->
+</body>
+</html>

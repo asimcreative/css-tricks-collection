@@ -19,6 +19,11 @@
       "id": "color",
       "name": "Colour and theming",
       "blurb": "Dark mode, tints and shades from one brand colour, and styled form controls."
+    },
+    {
+      "id": "motion",
+      "name": "Motion and scrolling",
+      "blurb": "Snap carousels, view transitions, scroll-linked and entry animations, done responsibly."
     }
   ],
   "tricks": [
@@ -296,6 +301,80 @@
       "tags": ["background-clip", "gradient", "headline"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip",
       "height": 180
+    },
+    {
+      "id": "scroll-snap",
+      "title": "Scroll-snap carousel",
+      "category": "motion",
+      "summary": "A swipeable carousel with snapping slides and no JavaScript, using scroll-snap-type and scroll-snap-align.",
+      "support": "widely",
+      "tags": ["carousel", "slider", "scroll-snap", "swipe"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap",
+      "height": 230
+    },
+    {
+      "id": "view-transitions",
+      "title": "View transitions",
+      "category": "motion",
+      "summary": "Animate between two DOM states with document.startViewTransition(): elements with a view-transition-name glide to their new place.",
+      "support": "newly",
+      "supportNote": "Same-document view transitions are Baseline since late 2025. Without support the change happens instantly.",
+      "tags": ["view-transition-name", "startViewTransition", "animation", "reorder"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+      "height": 260
+    },
+    {
+      "id": "scroll-driven-animations",
+      "title": "Scroll-driven progress bar",
+      "category": "motion",
+      "summary": "animation-timeline: scroll() ties a keyframe animation to scroll position, here a reading progress bar with no JavaScript.",
+      "support": "limited",
+      "supportNote": "Chromium and Safari 26 support it; elsewhere the bar is simply hidden by the @supports check.",
+      "tags": ["animation-timeline", "scroll()", "progress", "reading indicator"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+      "height": 260
+    },
+    {
+      "id": "starting-style",
+      "title": "Entry and exit animations with @starting-style",
+      "category": "motion",
+      "summary": "Fade and slide popovers and dialogs in and out with plain transitions, including to and from display: none.",
+      "support": "newly",
+      "supportNote": "Baseline 2024. The overlay property is Chromium only and is ignored elsewhere.",
+      "tags": ["@starting-style", "transition-behavior", "allow-discrete", "popover", "display none"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
+      "height": 240
+    },
+    {
+      "id": "property-animation",
+      "title": "Animate custom properties with @property",
+      "category": "motion",
+      "summary": "Register a typed custom property so the browser can interpolate it, here to spin a conic gradient border.",
+      "support": "newly",
+      "supportNote": "Baseline 2024. Without support the border is static.",
+      "tags": ["@property", "custom properties", "conic-gradient", "border animation"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/@property",
+      "height": 200
+    },
+    {
+      "id": "reduced-motion",
+      "title": "Respect prefers-reduced-motion",
+      "category": "motion",
+      "summary": "Add motion only for users who have not asked their system to reduce it, and keep a global safety net.",
+      "support": "widely",
+      "tags": ["prefers-reduced-motion", "accessibility", "animation", "vestibular"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "height": 200
+    },
+    {
+      "id": "smooth-scroll-margin",
+      "title": "Smooth anchor scrolling under a sticky header",
+      "category": "motion",
+      "summary": "scroll-behavior: smooth plus scroll-margin-top so headings do not end up hidden behind a sticky header when you jump to them.",
+      "support": "widely",
+      "tags": ["scroll-behavior", "scroll-margin-top", "anchor links", "sticky header"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top",
+      "height": 260
     }
   ]
 }

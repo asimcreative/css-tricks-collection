@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll-driven progress bar | CSS Tricks Collection</title>
+  <meta name="description" content="animation-timeline: scroll() ties a keyframe animation to scroll position, here a reading progress bar with no JavaScript.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/scroll-driven-animations.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .sd-scroller {
+      height: 220px;
+      overflow-y: auto;
+      border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+      border-radius: 10px;
+    }
+
+    .sd-progress {
+      position: sticky;
+      top: 0;
+      height: 6px;
+      background: #0d9488;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .sd-progress {
+        animation: sd-grow linear both;
+        /* After the shorthand, which would reset it */
+        animation-timeline: scroll(nearest block);
+      }
+    }
+
+    @supports not (animation-timeline: scroll()) {
+      .sd-progress {
+        display: none;
+      }
+    }
+
+    @keyframes sd-grow {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .sd-scroller article {
+      padding: 4px 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="sd-scroller" tabindex="0" aria-label="Article">
+    <div class="sd-progress"></div>
+    <article>
+      <h3>Scroll this box</h3>
+      <p>The bar at the top fills as you scroll. On a real page use scroll(root) and fix the bar to the top of the viewport.</p>
+      <p>Karachi is the largest city of Pakistan and its main seaport. Lahore is known for its food, gardens and Mughal architecture. Islamabad, the capital, sits at the foot of the Margalla Hills.</p>
+      <p>Peshawar is one of the oldest cities in South Asia. Quetta is famous for its fruit orchards. Multan is called the city of saints and is known for its mangoes.</p>
+      <p>Hyderabad is famous for its bangles. Faisalabad is a centre of the textile industry, and Sialkot exports sports goods to the world.</p>
+    </article>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

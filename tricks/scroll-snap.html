@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll-snap carousel | CSS Tricks Collection</title>
+  <meta name="description" content="A swipeable carousel with snapping slides and no JavaScript, using scroll-snap-type and scroll-snap-align.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/scroll-snap.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .snap {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+    }
+
+    .snap > * {
+      display: grid;
+      place-items: center;
+      height: 150px;
+      margin: 0;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      scroll-snap-align: center;
+    }
+
+    .snap > :nth-child(1) { background: #0d9488; }
+    .snap > :nth-child(2) { background: #6366f1; }
+    .snap > :nth-child(3) { background: #db2777; }
+    .snap > :nth-child(4) { background: #f59e0b; }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="snap" tabindex="0" aria-label="Featured collections">
+    <figure>Summer lawn</figure>
+    <figure>Eid collection</figure>
+    <figure>Winter shawls</figure>
+    <figure>Bridal</figure>
+  </div>
+  <p class="demo-note">Swipe, scroll with Shift + wheel, or focus the strip and use the arrow keys.</p>
+  <!-- demo:end -->
+</body>
+</html>
