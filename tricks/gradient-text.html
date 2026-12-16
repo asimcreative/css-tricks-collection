@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient text | CSS Tricks Collection</title>
+  <meta name="description" content="background-clip: text paints a gradient inside the letters, with a solid colour fallback so text never disappears.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/gradient-text.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .gt {
+      margin: 0;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #6366f1;
+    }
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .gt {
+        background: linear-gradient(90deg, #0d9488, #6366f1, #db2777);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <h2 class="gt">Made in Pakistan</h2>
+  <!-- demo:end -->
+</body>
+</html>

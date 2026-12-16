@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand-coloured form controls | CSS Tricks Collection</title>
+  <meta name="description" content="One accent-color line recolours native checkboxes, radios, range sliders and progress bars, and keeps them accessible.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/accent-color.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .ac {
+      display: grid;
+      gap: 10px;
+      accent-color: #db2777;
+    }
+
+    .ac label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="ac">
+    <label><input type="checkbox" checked> Subscribe to offers</label>
+    <label><input type="radio" name="ac-pay" checked> Cash on delivery</label>
+    <label><input type="radio" name="ac-pay"> Card</label>
+    <label>Budget <input type="range" min="0" max="100" value="60"></label>
+    <label>Upload <progress max="100" value="70">70%</progress></label>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

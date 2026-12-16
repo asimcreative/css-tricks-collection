@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tints and shades with color-mix() | CSS Tricks Collection</title>
+  <meta name="description" content="Build a full palette, hover states and translucent backgrounds from one brand colour variable.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/color-mix.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .cm {
+      --brand: #0d9488;
+    }
+
+    .cm-row {
+      display: flex;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .cm-row span {
+      flex: 1;
+      height: 48px;
+    }
+
+    .cm-row span:nth-child(1) { background: color-mix(in oklab, var(--brand) 20%, white); }
+    .cm-row span:nth-child(2) { background: color-mix(in oklab, var(--brand) 50%, white); }
+    .cm-row span:nth-child(3) { background: var(--brand); }
+    .cm-row span:nth-child(4) { background: color-mix(in oklab, var(--brand) 70%, black); }
+    .cm-row span:nth-child(5) { background: color-mix(in oklab, var(--brand) 40%, black); }
+
+    .cm-btn {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .cm-btn:hover {
+      background: color-mix(in oklab, var(--brand), black 18%);
+    }
+
+    .cm-soft {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      /* 15% brand over transparent: a tinted, see-through background */
+      background: color-mix(in srgb, var(--brand) 15%, transparent);
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="cm">
+    <div class="cm-row" role="img" aria-label="Five tints and shades of the brand colour">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <button type="button" class="cm-btn">Hover me</button>
+    <p class="cm-soft">Change --brand and everything updates.</p>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

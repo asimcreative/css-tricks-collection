@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relative colour syntax | CSS Tricks Collection</title>
+  <meta name="description" content="Derive new colours from an existing one: change its alpha, lightness or hue with rgb(from ...) and oklch(from ...).">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/relative-colors.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .rc {
+      --brand: #6366f1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+      gap: 8px;
+    }
+
+    .rc div {
+      padding: 14px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .rc .base { background: var(--brand); color: #fff; }
+    .rc .alpha { background: rgb(from var(--brand) r g b / 20%); }
+    .rc .lighter { background: oklch(from var(--brand) calc(l + 0.2) c h); }
+    .rc .complement { background: oklch(from var(--brand) l c calc(h + 180)); color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="rc">
+    <div class="base">Brand</div>
+    <div class="alpha">20% alpha</div>
+    <div class="lighter">Lighter</div>
+    <div class="complement">Complement</div>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

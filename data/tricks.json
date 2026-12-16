@@ -14,6 +14,11 @@
       "id": "selectors",
       "name": "Selectors and cascade",
       "blurb": "The parent selector, nesting, layers and form states without JavaScript."
+    },
+    {
+      "id": "color",
+      "name": "Colour and theming",
+      "blurb": "Dark mode, tints and shades from one brand colour, and styled form controls."
     }
   ],
   "tricks": [
@@ -238,6 +243,59 @@
       "tags": [":nth-child", "of selector", "tables", "zebra"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child",
       "height": 290
+    },
+    {
+      "id": "light-dark",
+      "title": "Dark mode with light-dark()",
+      "category": "color",
+      "summary": "Write both theme colours in one declaration. light-dark() picks one based on the element's color-scheme, so a theme switch is one property.",
+      "support": "newly",
+      "supportNote": "Baseline 2024. Older browsers need separate prefers-color-scheme rules.",
+      "tags": ["light-dark", "color-scheme", "dark mode", "theming"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark",
+      "height": 230
+    },
+    {
+      "id": "color-mix",
+      "title": "Tints and shades with color-mix()",
+      "category": "color",
+      "summary": "Build a full palette, hover states and translucent backgrounds from one brand colour variable.",
+      "support": "widely",
+      "tags": ["color-mix", "palette", "hover", "custom properties"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+      "height": 230
+    },
+    {
+      "id": "relative-colors",
+      "title": "Relative colour syntax",
+      "category": "color",
+      "summary": "Derive new colours from an existing one: change its alpha, lightness or hue with rgb(from ...) and oklch(from ...).",
+      "support": "newly",
+      "supportNote": "Baseline 2024. Use color-mix() where you need older browsers.",
+      "tags": ["oklch", "rgb from", "relative color", "alpha"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors",
+      "height": 230
+    },
+    {
+      "id": "accent-color",
+      "title": "Brand-coloured form controls",
+      "category": "color",
+      "summary": "One accent-color line recolours native checkboxes, radios, range sliders and progress bars, and keeps them accessible.",
+      "support": "widely",
+      "tags": ["accent-color", "checkbox", "radio", "range", "forms"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/accent-color",
+      "height": 220
+    },
+    {
+      "id": "gradient-text",
+      "title": "Gradient text",
+      "category": "color",
+      "summary": "background-clip: text paints a gradient inside the letters, with a solid colour fallback so text never disappears.",
+      "support": "widely",
+      "supportNote": "Include the -webkit- prefixed property for older Safari and Chromium versions.",
+      "tags": ["background-clip", "gradient", "headline"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip",
+      "height": 180
     }
   ]
 }

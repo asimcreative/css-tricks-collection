@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark mode with light-dark() | CSS Tricks Collection</title>
+  <meta name="description" content="Write both theme colours in one declaration. light-dark() picks one based on the element's color-scheme, so a theme switch is one property.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/light-dark.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    :root {
+      /* Follow the OS; set to "light" or "dark" to force a theme */
+      color-scheme: light dark;
+    }
+
+    .ld-card {
+      padding: 14px;
+      border: 1px solid light-dark(#e4e4e7, #3f3a5a);
+      border-radius: 10px;
+      background: light-dark(#ffffff, #1e1b2e);
+      color: light-dark(#18181b, #f4f4f5);
+    }
+
+    .ld-card .ld-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: light-dark(#ccfbf1, #134e4a);
+      color: light-dark(#115e59, #99f6e4);
+      font-size: 0.8rem;
+    }
+
+    /* Demo only: show both schemes side by side */
+    .force-light { color-scheme: light; }
+    .force-dark { color-scheme: dark; }
+
+    .ld-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="ld-pair">
+    <div class="ld-card force-light">
+      <span class="ld-badge">In stock</span>
+      <p>color-scheme: light</p>
+    </div>
+    <div class="ld-card force-dark">
+      <span class="ld-badge">In stock</span>
+      <p>color-scheme: dark</p>
+    </div>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>
