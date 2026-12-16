@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styled modal dialog and ::backdrop | CSS Tricks Collection</title>
+  <meta name="description" content="The native dialog element handles focus trapping, Esc and the top layer. Style the dimmed page behind it with ::backdrop.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/dialog-backdrop.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .dl-dialog {
+      width: min(90vw, 340px);
+      padding: 20px;
+      border: 0;
+      border-radius: 14px;
+      background: Canvas;
+      color: CanvasText;
+      box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+    }
+
+    .dl-dialog::backdrop {
+      background: rgb(15 23 42 / 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .dl-dialog h3 {
+      margin: 0 0 8px;
+    }
+
+    .dl-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <button type="button" class="demo-btn" id="dl-open">Delete address</button>
+  <dialog class="dl-dialog" id="dl-dialog" aria-labelledby="dl-title">
+    <form method="dialog">
+      <h3 id="dl-title">Delete this address?</h3>
+      <p>House 12, Street 4, Gulshan-e-Iqbal, Karachi</p>
+      <div class="dl-actions">
+        <button class="demo-btn" value="cancel">Cancel</button>
+        <button class="demo-btn" value="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    document.getElementById('dl-open').addEventListener('click', () => {
+      document.getElementById('dl-dialog').showModal();
+    });
+  </script>
+  <!-- demo:end -->
+</body>
+</html>

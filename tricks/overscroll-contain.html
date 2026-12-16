@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop scroll chaining with overscroll-behavior | CSS Tricks Collection</title>
+  <meta name="description" content="overscroll-behavior: contain keeps a chat box, drawer or modal from scrolling the page behind it when you reach its end.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/overscroll-contain.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .oc-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+      gap: 10px;
+    }
+
+    .oc-panel {
+      height: 150px;
+      overflow-y: auto;
+      padding: 8px 12px;
+      border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+      border-radius: 10px;
+    }
+
+    .oc-panel.contain {
+      overscroll-behavior: contain;
+    }
+
+    .oc-panel p {
+      margin: 0 0 8px;
+    }
+
+    .oc-spacer {
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="oc-row">
+    <div class="oc-panel" tabindex="0" aria-label="Default panel">
+      <strong>Default</strong>
+      <p>Scroll to the end of this box and keep going: the page scrolls too.</p>
+      <p>Message 1</p><p>Message 2</p><p>Message 3</p><p>Message 4</p><p>Message 5</p>
+    </div>
+    <div class="oc-panel contain" tabindex="0" aria-label="Contained panel">
+      <strong>contain</strong>
+      <p>Here the page stays put when you reach the end.</p>
+      <p>Message 1</p><p>Message 2</p><p>Message 3</p><p>Message 4</p><p>Message 5</p>
+    </div>
+  </div>
+  <div class="oc-spacer" aria-hidden="true"></div>
+  <!-- demo:end -->
+</body>
+</html>

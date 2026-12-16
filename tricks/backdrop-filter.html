@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frosted glass with backdrop-filter | CSS Tricks Collection</title>
+  <meta name="description" content="Blur and saturate whatever is behind a translucent panel for a glass effect, with a solid fallback for older browsers.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/backdrop-filter.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .glass-scene {
+      display: grid;
+      place-items: center;
+      min-height: 200px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 20% 30%, #f59e0b 0 60px, transparent 61px),
+        radial-gradient(circle at 75% 65%, #db2777 0 80px, transparent 81px),
+        linear-gradient(135deg, #0d9488, #6366f1);
+    }
+
+    .glass {
+      max-width: 260px;
+      padding: 16px 20px;
+      border: 1px solid rgb(255 255 255 / 0.45);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 0.7);
+      color: #111827;
+    }
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .glass {
+        background: rgb(255 255 255 / 0.25);
+        -webkit-backdrop-filter: blur(12px) saturate(1.4);
+        backdrop-filter: blur(12px) saturate(1.4);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="glass-scene">
+    <div class="glass">
+      <strong>Rs 4,999</strong>
+      <p>Check text contrast on glass panels: the background changes behind them.</p>
+    </div>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

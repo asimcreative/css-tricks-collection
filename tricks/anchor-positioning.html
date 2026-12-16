@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltips with anchor positioning | CSS Tricks Collection</title>
+  <meta name="description" content="Tie a tooltip to a button with anchor-name and position-anchor, place it with position-area, and let the browser flip it when it would overflow.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/anchor-positioning.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .anc {
+      padding-top: 56px;
+    }
+
+    .anc-btn {
+      anchor-name: --help-btn;
+    }
+
+    .anc-tip {
+      position: absolute;
+      position-anchor: --help-btn;
+      position-area: top;
+      position-try-fallbacks: flip-block;
+      margin: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: CanvasText;
+      color: Canvas;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.15s;
+      pointer-events: none;
+    }
+
+    .anc-btn:hover + .anc-tip,
+    .anc-btn:focus-visible + .anc-tip {
+      opacity: 1;
+    }
+
+    @supports not (anchor-name: --a) {
+      .anc-tip {
+        position: static;
+        display: block;
+        width: max-content;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="anc">
+    <button type="button" class="demo-btn anc-btn" aria-describedby="anc-tip">What is COD?</button>
+    <span class="anc-tip" id="anc-tip" role="tooltip">Cash on delivery: pay when the parcel arrives</span>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>

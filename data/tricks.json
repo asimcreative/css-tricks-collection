@@ -24,6 +24,11 @@
       "id": "motion",
       "name": "Motion and scrolling",
       "blurb": "Snap carousels, view transitions, scroll-linked and entry animations, done responsibly."
+    },
+    {
+      "id": "ui",
+      "name": "UI patterns",
+      "blurb": "Popovers, dialogs, tooltips, glass panels and scroll containers that behave."
     }
   ],
   "tricks": [
@@ -374,6 +379,70 @@
       "support": "widely",
       "tags": ["scroll-behavior", "scroll-margin-top", "anchor links", "sticky header"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top",
+      "height": 260
+    },
+    {
+      "id": "popover",
+      "title": "Popover menus without JavaScript",
+      "category": "ui",
+      "summary": "The popover attribute gives you a top-layer panel with light dismiss (click outside or Esc) and full keyboard support. CSS only styles it.",
+      "support": "newly",
+      "supportNote": "Baseline 2024.",
+      "tags": ["popover", "popovertarget", ":popover-open", "dropdown", "top layer"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+      "height": 260
+    },
+    {
+      "id": "anchor-positioning",
+      "title": "Tooltips with anchor positioning",
+      "category": "ui",
+      "summary": "Tie a tooltip to a button with anchor-name and position-anchor, place it with position-area, and let the browser flip it when it would overflow.",
+      "support": "limited",
+      "supportNote": "Chromium and Safari 26 support it. The @supports block keeps a readable fallback below the button elsewhere.",
+      "tags": ["anchor-name", "position-anchor", "position-area", "tooltip", "position-try"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning",
+      "height": 200
+    },
+    {
+      "id": "dialog-backdrop",
+      "title": "Styled modal dialog and ::backdrop",
+      "category": "ui",
+      "summary": "The native dialog element handles focus trapping, Esc and the top layer. Style the dimmed page behind it with ::backdrop.",
+      "support": "widely",
+      "tags": ["dialog", "::backdrop", "modal", "showModal"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/::backdrop",
+      "height": 260
+    },
+    {
+      "id": "backdrop-filter",
+      "title": "Frosted glass with backdrop-filter",
+      "category": "ui",
+      "summary": "Blur and saturate whatever is behind a translucent panel for a glass effect, with a solid fallback for older browsers.",
+      "support": "newly",
+      "supportNote": "Baseline 2024. Keep the -webkit- prefix for Safari before version 18.",
+      "tags": ["backdrop-filter", "glassmorphism", "blur"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter",
+      "height": 240
+    },
+    {
+      "id": "mask-fade",
+      "title": "Fade the edges of a scroller with mask-image",
+      "category": "ui",
+      "summary": "A gradient mask fades content out at the edges of a horizontal list, hinting that there is more to scroll.",
+      "support": "widely",
+      "supportNote": "Unprefixed mask-image is Baseline 2023; the -webkit- line covers older versions.",
+      "tags": ["mask-image", "scroll hint", "fade", "chips"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image",
+      "height": 170
+    },
+    {
+      "id": "overscroll-contain",
+      "title": "Stop scroll chaining with overscroll-behavior",
+      "category": "ui",
+      "summary": "overscroll-behavior: contain keeps a chat box, drawer or modal from scrolling the page behind it when you reach its end.",
+      "support": "widely",
+      "tags": ["overscroll-behavior", "scroll chaining", "modal", "chat"],
+      "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior",
       "height": 260
     }
   ]

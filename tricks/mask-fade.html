@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fade the edges of a scroller with mask-image | CSS Tricks Collection</title>
+  <meta name="description" content="A gradient mask fades content out at the edges of a horizontal list, hinting that there is more to scroll.">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/tricks/mask-fade.html">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/demo.js"></script>
+  <style id="trick">
+    .mf-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 24px 10px;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+      mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    }
+
+    .mf-scroll span {
+      flex: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, #6366f1 18%, Canvas);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- demo:start -->
+  <div class="mf-scroll" tabindex="0" aria-label="Categories">
+    <span>Clothing</span><span>Shoes</span><span>Jewellery</span><span>Home decor</span><span>Kitchen</span><span>Electronics</span><span>Books</span><span>Toys</span><span>Groceries</span>
+  </div>
+  <!-- demo:end -->
+</body>
+</html>
