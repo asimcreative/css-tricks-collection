@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Tricks Collection: 40 modern CSS techniques with live demos</title>
+  <meta name="description" content="40 modern CSS techniques with live demos and copy-ready code: container queries, :has(), clamp(), subgrid, view transitions, light-dark() and more.">
+  <meta name="author" content="Asim Saleem">
+  <meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14121f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://asimcreative.github.io/css-tricks-collection/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSS Tricks Collection">
+  <meta property="og:description" content="40 modern CSS techniques with live demos and copy-ready code. No frameworks, no build step.">
+  <meta property="og:url" content="https://asimcreative.github.io/css-tricks-collection/">
+  <meta property="og:site_name" content="CSS Tricks Collection">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CSS Tricks Collection">
+  <meta name="twitter:description" content="40 modern CSS techniques with live demos and copy-ready code.">
+
+  <script>
+    // Apply the saved theme before the first paint to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem('css-tricks-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#tricks">Skip to the tricks</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="CSS Tricks Collection home">
+        <img src="assets/favicon.svg" alt="" width="32" height="32">
+        <span>CSS Tricks Collection</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="https://github.com/asimcreative/css-tricks-collection">GitHub</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Modern CSS, ready to copy</h1>
+      <p class="lead">
+        <span id="trick-count">40</span> techniques that replace old hacks and a lot of JavaScript.
+        Each one has a live demo, the exact CSS and HTML behind it, a browser support level and a link to MDN.
+      </p>
+
+      <form class="controls" role="search" onsubmit="return false">
+        <label class="visually-hidden" for="search">Search the tricks</label>
+        <input id="search" type="search" placeholder="Search: grid, :has, dark mode, carousel..." autocomplete="off" spellcheck="false">
+        <label class="visually-hidden" for="support-filter">Browser support</label>
+        <select id="support-filter">
+          <option value="all">Any support</option>
+          <option value="widely">Widely available</option>
+          <option value="newly">Newly available</option>
+          <option value="limited">Limited support</option>
+        </select>
+      </form>
+
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="results-heading">
+      <h2 class="visually-hidden" id="results-heading">Tricks</h2>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="grid" id="tricks"></div>
+      <noscript><p class="status">The list needs JavaScript. Every demo is also a plain HTML file in the tricks folder of the repository.</p></noscript>
+    </section>
+
+    <section class="wrap legend" aria-labelledby="legend-heading">
+      <h2 id="legend-heading">Support levels</h2>
+      <dl>
+        <div><dt><span class="badge badge-widely">Widely available</span></dt><dd>Works in all current major browsers and has for at least two and a half years. Safe for production.</dd></div>
+        <div><dt><span class="badge badge-newly">Newly available</span></dt><dd>Works in all current major browsers, but recently. Check your audience, or add the fallback shown in the snippet.</dd></div>
+        <div><dt><span class="badge badge-limited">Limited support</span></dt><dd>Missing from at least one major browser. Use it as progressive enhancement; every snippet here keeps a working fallback.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a>. Code under the MIT licence.</p>
+      <p><a href="https://github.com/asimcreative/css-tricks-collection">Source on GitHub</a> · <a href="https://github.com/asimcreative/css-tricks-collection/blob/main/TRICKS.md">All tricks as Markdown</a></p>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <header class="card-head">
+        <div class="card-meta">
+          <span class="category"></span>
+          <span class="badge"></span>
+        </div>
+        <h3><a class="anchor"></a></h3>
+        <p class="summary"></p>
+        <p class="support-note"></p>
+      </header>
+      <div class="demo">
+        <iframe loading="lazy"></iframe>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn copy" data-part="css">Copy CSS</button>
+        <button type="button" class="btn copy" data-part="html">Copy HTML</button>
+        <a class="btn open" target="_blank" rel="noopener">Open demo</a>
+        <a class="btn mdn" target="_blank" rel="noopener">MDN</a>
+      </div>
+      <details class="code">
+        <summary>Show the code</summary>
+        <div class="code-body">
+          <h4>CSS</h4>
+          <pre><code class="code-css"></code></pre>
+          <h4>HTML</h4>
+          <pre><code class="code-html"></code></pre>
+        </div>
+      </details>
+    </article>
+  </template>
+</body>
+</html>
