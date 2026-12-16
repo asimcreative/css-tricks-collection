@@ -137,8 +137,8 @@
       "title": "Balanced headings with text-wrap",
       "category": "type",
       "summary": "text-wrap: balance evens out the lines of short headings; text-wrap: pretty avoids a lonely last word in paragraphs.",
-      "support": "newly",
-      "supportNote": "balance is Baseline 2024; pretty is not yet in every browser and simply falls back to normal wrapping.",
+      "support": "widely",
+      "supportNote": "balance has been in every major browser since 2024; pretty is not yet in every browser and simply falls back to normal wrapping.",
       "tags": ["text-wrap", "balance", "pretty", "orphans", "headings"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap",
       "height": 260
@@ -260,8 +260,8 @@
       "title": "Dark mode with light-dark()",
       "category": "color",
       "summary": "Write both theme colours in one declaration. light-dark() picks one based on the element's color-scheme, so a theme switch is one property.",
-      "support": "newly",
-      "supportNote": "Baseline 2024. Older browsers need separate prefers-color-scheme rules.",
+      "support": "widely",
+      "supportNote": "In every major browser since May 2024. Browsers older than that need separate prefers-color-scheme rules.",
       "tags": ["light-dark", "color-scheme", "dark mode", "theming"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark",
       "height": 230
@@ -387,8 +387,8 @@
       "title": "Popover menus without JavaScript",
       "category": "ui",
       "summary": "The popover attribute gives you a top-layer panel with light dismiss (click outside or Esc) and full keyboard support. CSS only styles it.",
-      "support": "newly",
-      "supportNote": "Baseline 2024.",
+      "support": "widely",
+      "supportNote": "In every major browser since April 2024. Older browsers show the panel inline, so keep its content useful there too.",
       "tags": ["popover", "popovertarget", ":popover-open", "dropdown", "top layer"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
       "height": 260
