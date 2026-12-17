@@ -1,12 +1,16 @@
-# CSS Tricks Collection
+# CSS Tricks Collection: 40 modern CSS techniques with live demos and copy-ready code
 
-40 modern CSS techniques with live demos and copy-ready code: container queries, `:has()`, `clamp()`, subgrid, scroll-snap, view transitions, `light-dark()`, popover, anchor positioning and more. Plain HTML and CSS, no frameworks, no build step.
+The CSS Tricks Collection is a free, open-source reference of 40 modern CSS techniques for front-end developers, each with a live demo and copy-ready code: container queries, `:has()`, `clamp()`, subgrid, scroll-snap, view transitions, `light-dark()`, popover, anchor positioning and more. Plain HTML and CSS, no frameworks, no build step. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![Live demo](https://img.shields.io/badge/demo-live-6d28d9)](https://asimcreative.github.io/css-tricks-collection/) [![Tricks](https://img.shields.io/badge/tricks-40-0d9488)](TRICKS.md) [![Dependencies](https://img.shields.io/badge/dependencies-0-success)](package.json) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![CI](https://github.com/asimcreative/css-tricks-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/css-tricks-collection/actions/workflows/ci.yml)
 
 **Live demo: https://asimcreative.github.io/css-tricks-collection/**
 
+**Get the code:** `git clone https://github.com/asimcreative/css-tricks-collection.git` (no dependencies to install).
+
 Prefer reading on GitHub? Every snippet is also in [TRICKS.md](TRICKS.md).
+
+![The CSS Tricks Collection page with search, category filters and live demo cards for container queries, subgrid and responsive grids](docs/screenshot.png)
 
 ## Features
 
@@ -91,15 +95,29 @@ The tests check that `data/tricks.json` and the demo pages match, that every dem
 
 ## FAQ
 
-**Can I use these snippets in my own projects?** Yes. The code is MIT licensed; copy it into anything, commercial projects included.
+### Can I use these CSS snippets in my own projects?
 
-**What do the support levels mean?** They follow the Baseline idea. *Widely available*: in every current major browser for about two and a half years. *Newly available*: in every current major browser, but recently. *Limited support*: missing from at least one major browser, so use it as progressive enhancement.
+Yes. The code is MIT licensed; copy it into anything, commercial projects included.
 
-**Why are the demos in iframes?** Each demo is a complete page, so its CSS cannot leak into the site or into other demos, viewport units and `position: sticky` behave as they would on a real page, and you can open any demo on its own.
+### What do the support levels mean?
 
-**Does this need a build step or a framework?** No. It is plain HTML, CSS and JavaScript modules. Node is only used for the local server, the tests and building `TRICKS.md`.
+They follow the Baseline idea. *Widely available*: in every current major browser for about two and a half years. *Newly available*: in every current major browser, but recently. *Limited support*: missing from at least one major browser, so use it as progressive enhancement.
 
-**Why does a demo look different in my browser?** Check its support level. Limited-support tricks show their fallback where the feature is missing, which is the point: the page still works.
+### Why are the demos in iframes?
+
+Each demo is a complete page, so its CSS cannot leak into the site or into other demos, viewport units and `position: sticky` behave as they would on a real page, and you can open any demo on its own.
+
+### Does this need a build step or a framework?
+
+No. It is plain HTML, CSS and JavaScript modules. Node is only used for the local server, the tests and building `TRICKS.md`.
+
+### Why does a demo look different in my browser?
+
+Check its support level. Limited-support tricks show their fallback where the feature is missing, which is the point: the page still works.
+
+### Can I read the tricks without the website?
+
+Yes. Every snippet is also in [TRICKS.md](TRICKS.md), which `npm run build` generates from `data/tricks.json` and the demo pages, and each demo is a plain HTML file in [`tricks/`](tricks).
 
 ## License
 
