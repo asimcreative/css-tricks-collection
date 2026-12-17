@@ -6,6 +6,7 @@
 [![Tricks](https://img.shields.io/badge/tricks-40-0d9488)](TRICKS.md)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-success)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![CI](https://github.com/asimcreative/css-tricks-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/css-tricks-collection/actions/workflows/ci.yml)
 
 **Live demo: https://asimcreative.github.io/css-tricks-collection/**
 
