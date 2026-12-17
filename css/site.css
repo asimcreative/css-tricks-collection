@@ -101,8 +101,8 @@ a {
 }
 
 .wrap {
-  width: min(100% - 32px, 1200px);
-  margin-inline: auto;
+  width: 100%;
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
 .visually-hidden {
@@ -498,15 +498,58 @@ a {
 
 .legend dl {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 12px 32px;
   margin: 0;
 }
 
 .legend dl > div {
   display: grid;
-  grid-template-columns: 170px 1fr;
-  align-items: start;
-  gap: 12px;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 8px;
+}
+
+.legend dt {
+  justify-self: start;
+}
+
+/* About and FAQ */
+.about {
+  padding-block: 8px 48px;
+}
+
+.about h2 {
+  font-size: 1.25rem;
+}
+
+.about > p {
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
 }
 
 .legend dd {
