@@ -334,8 +334,8 @@
       "title": "Scroll-driven progress bar",
       "category": "motion",
       "summary": "animation-timeline: scroll() ties a keyframe animation to scroll position, here a reading progress bar with no JavaScript.",
-      "support": "limited",
-      "supportNote": "Chromium and Safari 26 support it; elsewhere the bar is simply hidden by the @supports check.",
+      "support": "newly",
+      "supportNote": "Baseline since October 2026, when Firefox 159 added it. In older browsers the bar is simply hidden by the @supports check.",
       "tags": ["animation-timeline", "scroll()", "progress", "reading indicator"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
       "height": 260
@@ -387,8 +387,8 @@
       "title": "Popover menus without JavaScript",
       "category": "ui",
       "summary": "The popover attribute gives you a top-layer panel with light dismiss (click outside or Esc) and full keyboard support. CSS only styles it.",
-      "support": "widely",
-      "supportNote": "In every major browser since April 2024. Older browsers show the panel inline, so keep its content useful there too.",
+      "support": "newly",
+      "supportNote": "Baseline since January 2025, with Safari 18.3 on iOS. Older browsers show the panel inline, so keep its content useful there too.",
       "tags": ["popover", "popovertarget", ":popover-open", "dropdown", "top layer"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
       "height": 260
@@ -398,8 +398,8 @@
       "title": "Tooltips with anchor positioning",
       "category": "ui",
       "summary": "Tie a tooltip to a button with anchor-name and position-anchor, place it with position-area, and let the browser flip it when it would overflow.",
-      "support": "limited",
-      "supportNote": "Chromium and Safari 26 support it. The @supports block keeps a readable fallback below the button elsewhere.",
+      "support": "newly",
+      "supportNote": "Baseline since December 2026. The @supports block keeps a readable fallback below the button in older browsers.",
       "tags": ["anchor-name", "position-anchor", "position-area", "tooltip", "position-try"],
       "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning",
       "height": 200

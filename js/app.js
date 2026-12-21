@@ -279,6 +279,10 @@ async function init() {
   }
   els.count.textContent = data.tricks.length;
   for (const trick of data.tricks) cards.set(trick.id, buildCard(trick));
+  // A level no trick has right now would only lead to an empty list.
+  for (const option of els.support.options) {
+    option.disabled = option.value !== 'all' && !data.tricks.some((t) => t.support === option.value);
+  }
   renderChips();
   render();
 

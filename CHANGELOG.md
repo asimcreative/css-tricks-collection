@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+### Fixed
+
+- Browser support levels checked against the current Baseline data (`web-features` 3.51.0). Anchor positioning and scroll-driven animations are now "Newly available": both reached every major browser in late 2026. Popover was marked "Widely available" too early: it has been Baseline since January 2025, so it is "Newly available" until mid-2027. `TRICKS.md` rebuilt.
+- The support filter disables a level that no trick has, instead of leading to an empty list.
+
 ## 1.0.1 - 2026-12-16
 
 ### Security

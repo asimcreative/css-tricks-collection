@@ -1421,7 +1421,7 @@ Animate between two DOM states with document.startViewTransition(): elements wit
 
 animation-timeline: scroll() ties a keyframe animation to scroll position, here a reading progress bar with no JavaScript.
 
-**Limited support.** Chromium and Safari 26 support it; elsewhere the bar is simply hidden by the @supports check.
+**Newly available.** Baseline since October 2026, when Firefox 159 added it. In older browsers the bar is simply hidden by the @supports check.
 
 [Live demo](https://asimcreative.github.io/css-tricks-collection/#scroll-driven-animations) · [Demo page](tricks/scroll-driven-animations.html) · [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)
 
@@ -1691,7 +1691,7 @@ Popovers, dialogs, tooltips, glass panels and scroll containers that behave.
 
 The popover attribute gives you a top-layer panel with light dismiss (click outside or Esc) and full keyboard support. CSS only styles it.
 
-**Widely available.** In every major browser since April 2024. Older browsers show the panel inline, so keep its content useful there too.
+**Newly available.** Baseline since January 2025, with Safari 18.3 on iOS. Older browsers show the panel inline, so keep its content useful there too.
 
 [Live demo](https://asimcreative.github.io/css-tricks-collection/#popover) · [Demo page](tricks/popover.html) · [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API)
 
@@ -1735,7 +1735,7 @@ The popover attribute gives you a top-layer panel with light dismiss (click outs
 
 Tie a tooltip to a button with anchor-name and position-anchor, place it with position-area, and let the browser flip it when it would overflow.
 
-**Limited support.** Chromium and Safari 26 support it. The @supports block keeps a readable fallback below the button elsewhere.
+**Newly available.** Baseline since December 2026. The @supports block keeps a readable fallback below the button in older browsers.
 
 [Live demo](https://asimcreative.github.io/css-tricks-collection/#anchor-positioning) · [Demo page](tricks/anchor-positioning.html) · [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning)
 

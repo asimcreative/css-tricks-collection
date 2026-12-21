@@ -48,8 +48,8 @@ test('title hits rank above summary hits', () => {
 test('category and support filters combine with the query', () => {
   const layout = filterTricks(data.tricks, { category: 'layout' });
   assert.ok(layout.length > 0 && layout.every((t) => t.category === 'layout'));
-  const limited = filterTricks(data.tricks, { support: 'limited' });
-  assert.ok(limited.length > 0 && limited.every((t) => t.support === 'limited'));
+  const newly = filterTricks(data.tricks, { support: 'newly' });
+  assert.ok(newly.length > 0 && newly.every((t) => t.support === 'newly'));
   assert.deepEqual(filterTricks(data.tricks, { query: 'subgrid', category: 'motion' }), []);
   assert.deepEqual(
     ids(filterTricks(data.tricks, { query: 'popover', category: 'ui' })).sort(),
