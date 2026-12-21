@@ -1,5 +1,5 @@
 import { extractTrick } from './extract.js';
-import { SUPPORT, countByCategory, filterTricks } from './filter.js';
+import { SUPPORT, countByCategory, filterTricks, inOrder } from './filter.js';
 
 const THEME_KEY = 'css-tricks-theme';
 
@@ -232,12 +232,22 @@ function renderChips() {
   );
 }
 
+// moveBefore() keeps a frame loaded while it moves; browsers without it
+// fall back to append(), which reloads the demo.
+function placeCard(card) {
+  if (card.isConnected && els.grid.moveBefore) els.grid.moveBefore(card, null);
+  else els.grid.append(card);
+}
+
 function render() {
   const results = filterTricks(data.tricks, state);
   const visible = new Set(results.map((t) => t.id));
-  // Reorder existing cards instead of rebuilding them, so demos that already
-  // loaded keep their state.
-  for (const trick of results) els.grid.append(cards.get(trick.id));
+  // Reuse the cards, and move them only when the order changes: moving a
+  // card reloads the demo in its frame and loses its state.
+  const wanted = results.map((t) => t.id);
+  if (!inOrder([...els.grid.children].map((card) => card.id), wanted)) {
+    for (const id of wanted) placeCard(cards.get(id));
+  }
   for (const [id, card] of cards) card.hidden = !visible.has(id);
 
   const filtered = state.query || state.category !== 'all' || state.support !== 'all';

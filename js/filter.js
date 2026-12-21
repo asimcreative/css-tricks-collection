@@ -71,6 +71,20 @@ export function filterTricks(tricks, { query = '', category = 'all', support = '
     .map((r) => r.trick);
 }
 
+// True when the elements already on the page appear in the wanted order.
+// Moving an <iframe> in the document reloads it, so the page only moves the
+// cards when it has to.
+export function inOrder(current, wanted) {
+  const position = new Map(current.map((id, index) => [id, index]));
+  let last = -1;
+  for (const id of wanted) {
+    const at = position.get(id) ?? -1;
+    if (at <= last) return false;
+    last = at;
+  }
+  return true;
+}
+
 export function countByCategory(tricks) {
   const counts = { all: tricks.length };
   for (const t of tricks) counts[t.category] = (counts[t.category] ?? 0) + 1;
