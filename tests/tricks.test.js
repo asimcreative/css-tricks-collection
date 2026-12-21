@@ -123,8 +123,10 @@ test('animations respect reduced motion', () => {
 });
 
 test('newer features keep a fallback or a support check', () => {
-  for (const t of data.tricks.filter((x) => x.support === 'limited')) {
+  // These two reached every major browser only at the end of 2026.
+  const recent = ['anchor-positioning', 'scroll-driven-animations'];
+  for (const t of data.tricks.filter((x) => x.support === 'limited' || recent.includes(x.id))) {
     const { css } = extractTrick(pages[t.id]);
-    assert.match(css, /@supports/, `${t.id}: limited support needs an @supports fallback`);
+    assert.match(css, /@supports/, `${t.id}: needs an @supports fallback`);
   }
 });

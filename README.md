@@ -18,7 +18,7 @@ Prefer reading on GitHub? Every snippet is also in [TRICKS.md](TRICKS.md).
 - **A live demo for each one.** Every demo is its own small HTML page in [`tricks/`](tricks), shown in the page in a frame, so you can resize it, open it on its own, or view its source.
 - **Copy CSS and Copy HTML buttons.** The code you copy is read straight from the demo page, so what you copy is exactly what you see running.
 - **Browser support at a glance.** Each trick is marked Widely available, Newly available or Limited support, with a note on fallbacks and a link to MDN.
-- **Fallbacks included.** Limited-support features ship with an `@supports` fallback, and every animation has a `prefers-reduced-motion` rule.
+- **Fallbacks included.** Limited-support features, and those that only just reached every browser, ship with an `@supports` fallback, and every animation has a `prefers-reduced-motion` rule.
 - **Search and filters.** Search by name, property or use (`:has`, `carousel`, `dark mode`), filter by category or support level, press `/` to jump to the search box, and share a link straight to a trick (`#container-queries`).
 - **Light and dark.** The page and every demo follow your system theme, and the toggle switches them together.
 - **No third-party requests.** No CDN, web fonts, cookies or analytics. A test fails if any file tries to load something from another origin.
@@ -113,7 +113,7 @@ No. It is plain HTML, CSS and JavaScript modules. Node is only used for the loca
 
 ### Why does a demo look different in my browser?
 
-Check its support level. Limited-support tricks show their fallback where the feature is missing, which is the point: the page still works.
+Check its support level. Tricks that use a newer feature show their fallback where it is missing, which is the point: the page still works.
 
 ### Can I read the tricks without the website?
 
