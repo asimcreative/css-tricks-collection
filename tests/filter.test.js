@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalize, tokenize, scoreTrick, filterTricks, countByCategory } from '../js/filter.js';
+import { normalize, tokenize, scoreTrick, filterTricks, countByCategory, inOrder } from '../js/filter.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/tricks.json', import.meta.url), 'utf8'));
 const ids = (list) => list.map((t) => t.id);
@@ -55,6 +55,18 @@ test('category and support filters combine with the query', () => {
     ids(filterTricks(data.tricks, { query: 'popover', category: 'ui' })).sort(),
     ids(filterTricks(data.tricks, { query: 'popover' }).filter((t) => t.category === 'ui')).sort(),
   );
+});
+
+test('inOrder tells when cards can stay where they are', () => {
+  const all = ids(data.tricks);
+  assert.equal(inOrder(all, all), true);
+  // Filtering by category or support keeps the original order...
+  for (const c of data.categories) assert.equal(inOrder(all, ids(filterTricks(data.tricks, { category: c.id }))), true, c.id);
+  assert.equal(inOrder(all, []), true);
+  // ...a search sorts by score, and cards that are not on the page need placing.
+  assert.equal(inOrder(['a', 'b', 'c'], ['c', 'a']), false);
+  assert.equal(inOrder([], ['a']), false);
+  assert.equal(inOrder(['a'], ['a', 'b']), false);
 });
 
 test('countByCategory adds up', () => {

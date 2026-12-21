@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 - Browser support levels checked against the current Baseline data (`web-features` 3.51.0). Anchor positioning and scroll-driven animations are now "Newly available": both reached every major browser in late 2026. Popover was marked "Widely available" too early: it has been Baseline since January 2025, so it is "Newly available" until mid-2027. `TRICKS.md` rebuilt.
 - The support filter disables a level that no trick has, instead of leading to an empty list.
+- Filtering or searching reloaded the demo frames, because every card was moved in the page each time and moving a frame reloads it. Choosing a category and going back to "All" loaded all 40 demos again and lost their state. Cards now move only when the order changes, with `moveBefore()` where the browser has it.
 
 ## 1.0.1 - 2026-12-16
 
